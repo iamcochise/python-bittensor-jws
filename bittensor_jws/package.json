@@ -1,0 +1,43 @@
+{
+  "name": "bittensor-jws",
+  "description": "Extensible cryptography framework for Python 3.13+",
+  "author": "Cochise Ruhulessin",
+  "author_email": "cochiseruhulessin@gmail.com",
+  "url": "https://github.com/iamcochise/python-aegisx",
+  "install_requires": [
+    "pydantic>=2",
+    "cryptography>=48.0.0",
+    "py-sr25519-bindings"
+  ],
+  "extras_require": {
+    "develop": [
+      "pytest",
+      "pytest-asyncio",
+      "pytest-cov",
+      "coverage",
+      "jwcrypto>=1.6.4",
+      "setuptools",
+      "sphinx",
+      "sphinx-autodoc-sphinx",
+      "python-docs-theme"
+    ]
+  },
+  "classifiers": [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pydantic :: 2",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Communications",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries"
+  ]
+}

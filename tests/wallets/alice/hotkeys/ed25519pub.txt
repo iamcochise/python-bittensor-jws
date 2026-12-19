@@ -1,0 +1,1 @@
+{"ss58Address":"5EWAHSweYiFMzLPwkLYSnxpE7aazhaM91r9xg8Ban5Q43KW9","accountId":"0x6be29062685d1b3574c34228feedbf5968db878261ad3e6a400e2b739621ad01","cryptoType":0,"accountType":"standard","signingScheme":"ed25519","publicKey":"0x6be29062685d1b3574c34228feedbf5968db878261ad3e6a400e2b739621ad01"}

@@ -1,0 +1,11 @@
+{
+    "terminal.integrated.fontSize": 14,
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/src/bittensor_jws",
+    ],
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none",
+        "reportMissingTypeStubs": "none"
+    }
+}

@@ -1,0 +1,1 @@
+{"accountId":"0x885ce65566bcb28591603b4bd863fd293e9d59319fcc3c1d643b9378f9323267","publicKey":"0x885ce65566bcb28591603b4bd863fd293e9d59319fcc3c1d643b9378f9323267","ss58Address":"5F9Vy1T5S7k9JBBmD7eAyZMQ2eJFrhnMiogXvJzcAEryoV4o","cryptoType":1,"signingScheme":"sr25519","accountType":"standard"}
