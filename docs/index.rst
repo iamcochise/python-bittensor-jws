@@ -303,6 +303,18 @@ Known issues
 
 About the author
 ================
-I have over 15 years of experience with software development and highly
-available (cloud) infrastructure, with emphasis on security and distributed
-identities.
+I have over 15 years of experience in software development and highly
+available cloud infrastructure, with a focus on security and distributed
+identities. My work centers on practical PKIX, developer experience, and
+applied digital security.
+
+
+Support this project
+====================
+If you find :mod:`bittensor_jws` useful and would like to support its
+continued development and maintenance, TAO donations can be sent to the
+following address:
+
+.. code-block:: text
+
+   5DAYQ3eJM9w7joM2ynMoiw5t18qPasaHwRdPJSkQ4K5tNrWa

@@ -19,7 +19,7 @@ def test_example():
     # [start: example2]
     from bittensor_jws import unpack_token
 
-    header, jwk, claims = unpack_token(t)
+    _, jwk, _ = unpack_token(t)
     # [end: example2]
     assert jwk is not None
 
