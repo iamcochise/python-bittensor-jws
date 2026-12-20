@@ -14,6 +14,13 @@ The `bittensor_jws` package can be installed from the Python package index:
 pip install bittensor-jws
 ```
 
+Alternatively, to explore the features a Docker container may be spawned with the
+following command:
+
+```
+docker run --pull=always --rm -it cochise/python-bittensor-jws:mainline
+```
+
 # Further reading
 
 [Head over to the documentation](https://docs.cochise.io/lib/python-bittensor-jws/) to read
