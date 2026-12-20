@@ -10,6 +10,10 @@
     "py-sr25519-bindings"
   ],
   "extras_require": {
+    "examples": [
+      "jwcrypto>=1.6.4",
+      "fastapi"
+    ],
     "develop": [
       "pytest",
       "pytest-asyncio",

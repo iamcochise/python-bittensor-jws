@@ -5,6 +5,7 @@ python.pip = $(python.envdir)/bin/pip
 ifneq ($(wildcard $(python.envdir)/bin/python),)
 python = $(python.envdir)/bin/python
 endif
+DOCKER_REPO ?= cochise/python-bittensor-jws
 
 
 env:
@@ -14,3 +15,7 @@ env:
 
 dist/html:
 	@$(python.envdir)/bin/sphinx-build -M dirhtml docs dist/html
+
+
+docker-push:
+	docker build -t $(DOCKER_REPO):mainline . && docker push $(DOCKER_REPO):mainline

@@ -76,27 +76,37 @@ class WalletHotkey(JWSEncoder, pydantic.RootModel[
         aud: str,
         now: datetime.datetime | None = None,
         ttl: int = 300,
-        jti: str | None = None
+        jti: str | None = None,
+        typ: str | None = None
     ) -> str:
         """Create a JWT identity assertion about this hotkey."""
         now = now or datetime.datetime.now(datetime.timezone.utc)
-        return self.sign_jwt({
-            'jti': jti or secrets.token_urlsafe(32),
-            'aud': aud,
-            'iss': self.ss58_address,
-            'sub': self.ss58_address,
-            'iat': int(now.timestamp()),
-            'nbf': int(now.timestamp()),
-            'exp': int((now + datetime.timedelta(seconds=ttl)).timestamp())
-        })
+        return self.sign_jwt(
+            {
+                'jti': jti or secrets.token_urlsafe(32),
+                'aud': aud,
+                'iss': self.ss58_address,
+                'sub': self.ss58_address,
+                'iat': int(now.timestamp()),
+                'nbf': int(now.timestamp()),
+                'exp': int((now + datetime.timedelta(seconds=ttl)).timestamp())
+            },
+            typ=typ
+        )
 
     def jwk(self):
         """Represent the hotkey as a JSON Web Key (JWK)"""
         return self.root.jwk()
 
+    def private_key(self):
+        return self.root.private_key()
+
     def public_address(self):
         """Calculate the public address of the hotkey."""
         return self.root.public_address()
+
+    def public_key(self):
+        return self.root.public_key()
 
     def request(
         self,
@@ -105,9 +115,10 @@ class WalletHotkey(JWSEncoder, pydantic.RootModel[
         scope: set[str],
         target_resource: str,
         token_type: str = 'urn:ietf:params:oauth:token-type:access_token',
-        ttl: int = 3600
+        actor_token: str | None = None,
+        actor_token_type: str | None = None
     ) -> dict[str, Any]:
-        """Create the parameters for an OAuth 2.1 token exchange request.
+        """Create the parameters for an OAuth 2.x token exchange request.
 
         The `token_endpoint' argument is the URI of the authorization servers'
         token endpoint.
@@ -129,6 +140,16 @@ class WalletHotkey(JWSEncoder, pydantic.RootModel[
             params['scope'] = ' '.join(sorted(map(str.strip, scope)))
         if target_resource:
             params['resource'] = target_resource
+        if actor_token is not None:
+            if actor_token_type is None:
+                raise ValueError(
+                    'The `actor_token_type` parameter can not be None if '
+                    '`actor_token` is provided.'
+                )
+            params.update({
+                'actor_token': actor_token,
+                'actor_token_type': actor_token_type
+            })
         return params
 
     def sign_jwt(

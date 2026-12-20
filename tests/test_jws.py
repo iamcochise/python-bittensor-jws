@@ -6,13 +6,7 @@ from bittensor_jws.models import WalletHotkey
 from .const import WALLETS
 
 
-@pytest.mark.parametrize("p,kty", [
-    ('tests/wallets/alice/hotkeys/ed25519', 'OKP'),
-    ('tests/wallets/alice/hotkeys/sr25519', 'OKP'),
-    ('tests/wallets/alice/hotkeys/mldsa65', 'AKP'),
-    ('tests/wallets/alice/hotkeys/falcon512', 'AKP'),
-    ('tests/wallets/alice/hotkeys/falcon1024', 'AKP'),
-])
+@pytest.mark.parametrize("p,kty", zip(WALLETS, ['OKP', 'OKP', 'AKP', 'AKP', 'AKP']))
 def test_kty(p: str, kty: str):
     k = WalletHotkey.open(p)
     assert k.kty == kty
@@ -90,3 +84,29 @@ def test_oauth_request(p: str):
     assert params.get('requested_token_type') == 'urn:ietf:params:oauth:token-type:access_token'
     assert params.get('grant_type') == 'urn:ietf:params:oauth:grant-type:token-exchange'
     assert params.get('subject_token_type') == 'urn:ietf:params:oauth:token-type:jwt'
+
+
+@pytest.mark.parametrize("p", WALLETS)
+def test_oauth_request_with_actor_token(p: str):
+    k = WalletHotkey.open(p)
+    params = k.request(
+        'https://bittensor.org',
+        scope={"foo"},
+        target_resource='https://bittensor.org',
+        actor_token='foo',
+        actor_token_type='urn:ietf:params:oauth:token-type:jwt'
+    )
+    assert params.get('actor_token') == 'foo'
+    assert params.get('actor_token_type') == 'urn:ietf:params:oauth:token-type:jwt'
+
+
+@pytest.mark.parametrize("p", WALLETS)
+def test_oauth_request_with_actor_token_requires_actor_token_type(p: str):
+    k = WalletHotkey.open(p)
+    with pytest.raises(ValueError):
+        k.request(
+            'https://bittensor.org',
+            scope={"foo"},
+            target_resource='https://bittensor.org',
+            actor_token='foo',
+        )

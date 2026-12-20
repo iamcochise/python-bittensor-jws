@@ -13,6 +13,9 @@ __all__: list[str] = [
     'WalletHotkey',
     'create_assertion',
     'hotkey',
+    'jwk_ss58_address',
+    'sign_claims',
+    'unpack_token',
 ]
 
 def hotkey(ck: str, hk: str, wallet_dir: str | None = None):

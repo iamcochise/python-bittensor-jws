@@ -12,7 +12,7 @@ PKGDIR = SETUPDIR.joinpath('bittensor_jws')
 
 packages = find_namespace_packages(
     where='.',
-    include=["bittensor_jws.*"],
+    include=["bittensor_jws.*", "bittensor_jws"],
     exclude={'build', 'dist', 'tests', 'var'}
 )
 opts = json.loads((open(f'{PKGDIR}/package.json').read()))

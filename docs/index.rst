@@ -12,8 +12,9 @@ Welcome to JOSE x Bittensor
 
 The :mod:`bittensor_jws` package provides an interface to create JSON Web
 Tokens (JWTs) and sign them using Bittensor hotkeys. It supports Ed25519,
-Sr25519 and ML-DSA-65 hotkeys. Falcon support is pending a production-grade
-Python implementation.
+Sr25519, and ML-DSA-65 hotkeys, enabling integration with standard
+authentication and authorization protocols such as OAuth 2.x as well as
+broader PKIX workflows.
 
 Installation
 ============
@@ -208,6 +209,14 @@ the following OAuth 2.x scope values:
 +--------------------------------------------------------+-----------------------------------------------------------------------+
 | **Scope**                                              | **Description**                                                       |
 +========================================================+=======================================================================+
+| ``bittensor.org:<network>:registered``                 | The hotkey is registered on any subnet on network ``network``.        |
++--------------------------------------------------------+-----------------------------------------------------------------------+
+| ``bittensor.org:<network>:miner``                      | The hotkey is registered on any subnet on network ``network``         |
+|                                                        | as a *miner* (or comparable role).                                    |
++--------------------------------------------------------+-----------------------------------------------------------------------+
+| ``bittensor.org:<network>:validator``                  | The hotkey is registered on any subnet on network ``network``         |
+|                                                        | as a *validator* (or comparable role).                                |
++--------------------------------------------------------+-----------------------------------------------------------------------+
 | ``bittensor.org:<network>:netuid:<netuid>``            | The hotkey is registered on subnet ``netuid`` on network ``network``  |
 +--------------------------------------------------------+-----------------------------------------------------------------------+
 | ``bittensor.org:<network>:netuid:<netuid>:miner``      | The hotkey is registered on subnet ``netuid`` on network ``network``  |
@@ -304,9 +313,8 @@ Known issues
 About the author
 ================
 I have over 15 years of experience in software development and highly
-available cloud infrastructure, with a focus on security and distributed
-identities. My work centers on practical PKIX, developer experience, and
-applied digital security.
+available cloud infrastructure. My work centers on practical PKIX,
+developer experience, and applied digital security. 
 
 
 Support this project

@@ -15,7 +15,7 @@ sys.path.insert(0, str(CURDIR.parent))
 project = 'JSON Web Tokens (JWTs) for Bittensor'
 copyright = '2026, Cochise Ruhulessin'
 author = 'Cochise Ruhulessin'
-release = '1.0.0b1'
+release = str.strip(open(CURDIR.parent.joinpath('VERSION'), 'r').read())
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
